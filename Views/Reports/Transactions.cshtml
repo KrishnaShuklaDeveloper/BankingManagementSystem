@@ -1,0 +1,32 @@
+@model IEnumerable<Transaction>
+@{ ViewData["Title"] = "Transaction Report"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0">All Transactions (@Model.Count())</h5>
+    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead><tr><th>Date</th><th>Account</th><th>Customer</th><th>Type</th><th class="text-end">Amount</th><th class="text-end">Balance After</th></tr></thead>
+            <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.TransactionDate.ToLocalTime().ToString("g")</td>
+                    <td>@t.Account?.AccountNumber</td>
+                    <td>@t.Account?.Customer?.FullName</td>
+                    <td><span class="badge bg-primary-subtle text-primary">@t.Type</span></td>
+                    <td class="text-end">@t.Amount.ToString("C")</td>
+                    <td class="text-end">@t.BalanceAfter.ToString("C")</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No transactions found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

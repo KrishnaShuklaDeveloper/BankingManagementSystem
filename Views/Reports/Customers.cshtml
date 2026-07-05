@@ -1,0 +1,32 @@
+@model IEnumerable<Customer>
+@{ ViewData["Title"] = "Customer Report"; }
+
+<div class="d-flex justify-content-between mb-3">
+    <h5 class="mb-0">All Customers (@Model.Count())</h5>
+    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()"><i class="bi bi-printer"></i> Print</button>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Address</th><th>Accounts</th><th>Total Balance</th></tr></thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.FullName</td>
+                    <td>@c.Email</td>
+                    <td>@c.Phone</td>
+                    <td>@c.Address</td>
+                    <td>@c.Accounts.Count</td>
+                    <td>@c.Accounts.Sum(a => a.Balance).ToString("C")</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No customers found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

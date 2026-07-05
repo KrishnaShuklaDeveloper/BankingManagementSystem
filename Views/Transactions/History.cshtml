@@ -1,0 +1,46 @@
+@model IEnumerable<Transaction>
+@{
+    ViewData["Title"] = "Transaction History";
+    var account = ViewBag.Account as Account;
+}
+
+@if (account != null)
+{
+    <p class="text-muted">Showing history for account <strong>@account.AccountNumber</strong></p>
+}
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Account</th>
+                    @if (User.IsInRole("Admin") && account == null) { <th>Customer</th> }
+                    <th>Type</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Balance After</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var t in Model)
+            {
+                <tr>
+                    <td>@t.TransactionDate.ToLocalTime().ToString("g")</td>
+                    <td>@t.Account?.AccountNumber</td>
+                    @if (User.IsInRole("Admin") && account == null) { <td>@t.Account?.Customer?.FullName</td> }
+                    <td><span class="badge bg-primary-subtle text-primary">@t.Type</span></td>
+                    <td class="text-end">@t.Amount.ToString("C")</td>
+                    <td class="text-end">@t.BalanceAfter.ToString("C")</td>
+                    <td>@t.Description</td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="7" class="text-center text-muted py-4">No transactions found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

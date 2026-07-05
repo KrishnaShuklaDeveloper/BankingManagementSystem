@@ -1,0 +1,102 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card bg-customers d-flex justify-content-between align-items-center">
+            <div>
+                <div class="stat-label">Total Customers</div>
+                <h3>@Model.TotalCustomers</h3>
+            </div>
+            <i class="bi bi-people-fill"></i>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card bg-accounts d-flex justify-content-between align-items-center">
+            <div>
+                <div class="stat-label">@(Model.IsCustomerView ? "My Accounts" : "Total Accounts")</div>
+                <h3>@Model.TotalAccounts</h3>
+            </div>
+            <i class="bi bi-wallet2"></i>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card bg-balance d-flex justify-content-between align-items-center">
+            <div>
+                <div class="stat-label">Total Balance</div>
+                <h3>@Model.TotalBalance.ToString("C")</h3>
+            </div>
+            <i class="bi bi-cash-stack"></i>
+        </div>
+    </div>
+    <div class="col-md-3 col-sm-6">
+        <div class="stat-card bg-transactions d-flex justify-content-between align-items-center">
+            <div>
+                <div class="stat-label">Recent Transactions</div>
+                <h3>@Model.RecentTransactions.Count</h3>
+            </div>
+            <i class="bi bi-clock-history"></i>
+        </div>
+    </div>
+</div>
+
+@if (Model.IsCustomerView)
+{
+    <div class="card mb-4">
+        <div class="card-header">My Accounts</div>
+        <div class="card-body p-0">
+            <table class="table mb-0 align-middle">
+                <thead><tr><th>Account Number</th><th>Type</th><th>Balance</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                @foreach (var a in Model.MyAccounts)
+                {
+                    <tr>
+                        <td>@a.AccountNumber</td>
+                        <td>@a.AccountType</td>
+                        <td>@a.Balance.ToString("C")</td>
+                        <td><span class="badge bg-success-subtle text-success">@a.Status</span></td>
+                        <td><a class="btn btn-sm btn-outline-primary" asp-controller="BankAccounts" asp-action="Details" asp-route-id="@a.Id">View</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+<div class="card">
+    <div class="card-header">Recent Transactions</div>
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Account</th>
+                    @if (!Model.IsCustomerView) { <th>Customer</th> }
+                    <th>Type</th>
+                    <th class="text-end">Amount</th>
+                    <th class="text-end">Balance After</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var t in Model.RecentTransactions)
+            {
+                <tr>
+                    <td>@t.TransactionDate.ToLocalTime().ToString("g")</td>
+                    <td>@t.Account?.AccountNumber</td>
+                    @if (!Model.IsCustomerView) { <td>@t.Account?.Customer?.FullName</td> }
+                    <td><span class="badge bg-primary-subtle text-primary">@t.Type</span></td>
+                    <td class="text-end">@t.Amount.ToString("C")</td>
+                    <td class="text-end">@t.BalanceAfter.ToString("C")</td>
+                </tr>
+            }
+            @if (!Model.RecentTransactions.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No transactions yet.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

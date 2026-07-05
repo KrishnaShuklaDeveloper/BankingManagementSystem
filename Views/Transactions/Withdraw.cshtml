@@ -1,0 +1,35 @@
+@model DepositWithdrawViewModel
+@{ ViewData["Title"] = "Withdraw Money"; }
+
+<div class="card" style="max-width:600px">
+    <div class="card-header">Withdraw Money</div>
+    <div class="card-body">
+        <form asp-action="Withdraw" method="post">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2">@Html.ValidationSummary(false)</div>
+            }
+            <div class="mb-3">
+                <label class="form-label">Account</label>
+                <select asp-for="AccountId" class="form-select" asp-items="@(new SelectList(Model.Accounts, "Id", "AccountNumber"))">
+                    <option value="">-- Select account --</option>
+                </select>
+                <span asp-validation-for="AccountId" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Amount" class="form-label"></label>
+                <input asp-for="Amount" class="form-control" type="number" step="0.01" min="0.01" />
+                <span asp-validation-for="Amount" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Description" class="form-label"></label>
+                <input asp-for="Description" class="form-control" placeholder="Optional note" />
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-dash-circle"></i> Withdraw</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

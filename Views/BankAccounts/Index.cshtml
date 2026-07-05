@@ -1,0 +1,43 @@
+@model IEnumerable<Account>
+@{ ViewData["Title"] = "Accounts"; }
+
+<div class="d-flex justify-content-end align-items-center mb-3">
+    @if (User.IsInRole("Admin"))
+    {
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> New Account</a>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Account Number</th>
+                    @if (User.IsInRole("Admin")) { <th>Customer</th> }
+                    <th>Type</th><th>Balance</th><th>Status</th><th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var a in Model)
+            {
+                <tr>
+                    <td>@a.AccountNumber</td>
+                    @if (User.IsInRole("Admin")) { <td>@a.Customer?.FullName</td> }
+                    <td>@a.AccountType</td>
+                    <td>@a.Balance.ToString("C")</td>
+                    <td><span class="badge bg-success-subtle text-success">@a.Status</span></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@a.Id">View</a>
+                        <a class="btn btn-sm btn-outline-primary" asp-controller="Transactions" asp-action="History" asp-route-accountId="@a.Id">History</a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="6" class="text-center text-muted py-4">No accounts found.</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

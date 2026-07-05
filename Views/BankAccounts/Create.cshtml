@@ -1,0 +1,36 @@
+@model CreateAccountViewModel
+@{ ViewData["Title"] = "Create Account"; }
+
+<div class="card" style="max-width:600px">
+    <div class="card-header">Create Savings Account</div>
+    <div class="card-body">
+        <form asp-action="Create" method="post">
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="alert alert-danger py-2">@Html.ValidationSummary(false)</div>
+            }
+            <div class="mb-3">
+                <label class="form-label">Customer</label>
+                <select asp-for="CustomerId" class="form-select" asp-items="@(new SelectList(Model.Customers, "Id", "FullName"))">
+                    <option value="">-- Select customer --</option>
+                </select>
+                <span asp-validation-for="CustomerId" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Account Type</label>
+                <select asp-for="AccountType" asp-items="Html.GetEnumSelectList<AccountType>()" class="form-select"></select>
+            </div>
+            <div class="mb-3">
+                <label asp-for="OpeningBalance" class="form-label"></label>
+                <input asp-for="OpeningBalance" class="form-control" type="number" step="0.01" min="0" />
+                <span asp-validation-for="OpeningBalance" class="text-danger small"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
